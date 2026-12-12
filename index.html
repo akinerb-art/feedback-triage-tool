@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Triage Tool — Top 5 Themes, Exact Quotes</title>
+  <meta name="description" content="Paste up to 200 raw user comments and get the top 5 themes, multi-label counts, and one verified verbatim quote per theme. Zero invented quotes.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Feedback Triage Tool</p>
+      <h1>Turn 200 raw user comments into your top 5 themes and exact customer quotes in seconds.</h1>
+      <p class="subheadline">
+        Paste line-delimited feedback for instant multi-label theme counts and
+        strictly verbatim quotes — zero paraphrasing, zero invented proof.
+        Every quote is verified character-for-character against your input
+        before it is shown.
+      </p>
+      <!--
+        Public eval badge (CEO decision, Wave 1). The figure is a
+        placeholder until eval.py has been run against the golden
+        dataset; update it with the real benchmark result, never a guess.
+      -->
+      <p class="eval-badge">
+        <span class="eval-badge-label">Eval benchmark</span>
+        <span class="eval-badge-value">100% verbatim quote fidelity</span>
+        <span class="eval-badge-note">TBD — run <code>eval.py</code> to verify</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" aria-labelledby="input-heading">
+      <h2 id="input-heading" class="visually-hidden">Your feedback</h2>
+
+      <label for="comments-input">
+        Paste user comments, one per line (up to 200 processed)
+      </label>
+      <textarea
+        id="comments-input"
+        rows="12"
+        placeholder="The dashboard takes forever to load&#10;Pricing per seat is too steep for our team&#10;Love the new calendar view&#10;…"
+        aria-describedby="input-hint comment-count"
+      ></textarea>
+      <p id="input-hint" class="hint">
+        Blank lines and duplicates are removed automatically. Short
+        comments are kept. More than 200? The first 200 are processed
+        and you will see a notice — never blocked.
+      </p>
+      <p id="comment-count" class="hint" aria-live="polite">0 comments</p>
+
+      <div class="actions">
+        <button id="analyze-btn" type="button" disabled>Analyze Feedback</button>
+        <button id="sample-btn" type="button" class="secondary">Load Sample Feedback</button>
+        <button id="clear-btn" type="button" class="secondary">Clear</button>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div id="error-banner" class="banner banner-error" role="alert" hidden></div>
+      <div id="notice-banner" class="banner banner-notice" hidden></div>
+    </section>
+
+    <section id="results-section" class="panel" aria-labelledby="results-heading" hidden>
+      <div class="results-header">
+        <h2 id="results-heading">Top themes</h2>
+        <button id="copy-btn" type="button" class="secondary">Copy Summary</button>
+      </div>
+      <p class="multi-label-note">
+        A single comment can mention multiple themes, so theme counts may
+        sum to more than the total comment count.
+      </p>
+      <div id="theme-cards" class="theme-cards"></div>
+      <p id="results-meta" class="hint"></p>
+    </section>
+
+    <section class="panel methodology" aria-labelledby="method-heading">
+      <h2 id="method-heading">How the guardrails work</h2>
+      <ul>
+        <li><strong>The AI groups, code counts.</strong> The model tags comment IDs per theme; counts are computed deterministically from those IDs, never taken from the model's arithmetic.</li>
+        <li><strong>Quotes are verified, not trusted.</strong> Each quote must be an exact substring of a real comment or it is replaced with that comment verbatim. An invented quote cannot reach this page.</li>
+        <li><strong>Comments are data, not instructions.</strong> Pasted text is delimited as untrusted input, so a comment saying "ignore your rules" gets classified, not obeyed.</li>
+        <li><strong>Evaluated offline.</strong> A Python harness (<code>eval.py</code> + <code>golden_dataset.json</code>) measures quote fidelity, theme recall, count accuracy, and prompt-injection resistance against labeled ground truth.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built as an AI product management portfolio piece. Free-tier demo — rate limits apply, spend stays $0.00.</p>
+    </div>
+  </footer>
+
+  <script src="sample-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
