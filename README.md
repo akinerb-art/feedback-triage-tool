@@ -29,7 +29,7 @@ everything that must be exact.**
    normalized key (trim + lowercase, so `"Great app"` and `"great app "`
    are one comment), keep short comments, cap at 200 with a visible
    truncation notice instead of blocking.
-2. **Classify (LLM)** — comments are sent to Gemini (`gemini-2.5-flash`)
+2. **Classify (LLM)** — comments are sent to Gemini (`gemini-3.5-flash-lite`)
    as a numbered list, delimited as untrusted data, with structured JSON
    output. The model returns up to 5 themes, each with the comment IDs
    that mention it (multi-label), a representative comment ID, and a
