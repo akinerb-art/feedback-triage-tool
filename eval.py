@@ -28,7 +28,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-MODEL = "gemini-2.5-flash"
+MODEL = "gemini-3.5-flash-lite"
 MAX_COMMENTS = 200
 DATASET_PATH = Path(__file__).with_name("golden_dataset.json")
 
@@ -183,7 +183,6 @@ def extract_themes(client, comments):
             system_instruction=SYSTEM_INSTRUCTION,
             response_mime_type="application/json",
             response_schema=RESPONSE_SCHEMA,
-            temperature=0.2,
         ),
     )
     return json.loads(response.text).get("themes", [])
